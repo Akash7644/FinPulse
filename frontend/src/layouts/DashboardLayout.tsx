@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -19,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { FloatingAssistant } from "@/components/FloatingAssistant";
+import { api } from "@/services/api";
 import { useAssessment } from "@/contexts/AssessmentContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { cn } from "@/utils/cn";
@@ -41,6 +42,11 @@ export function DashboardLayout() {
   const navigate = useNavigate();
   const { assessment, metrics, predictionResult } = useAssessment();
   const { theme, toggleTheme } = useTheme();
+
+  // Pre-warm the backend on app load (helpful when Render free tier wakes from sleep)
+  useEffect(() => {
+    api.getHealth().catch(() => {});
+  }, []);
 
   const currentNav = NAV_ITEMS.find((item) => item.to === location.pathname);
   const progressPct = Math.min(Math.max(metrics.combined_savings_rate * 100, 0), 100);

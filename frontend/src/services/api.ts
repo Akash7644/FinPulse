@@ -19,7 +19,7 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(path: string, init?: RequestInit, timeoutMs = 30000): Promise<T> {
+async function request<T>(path: string, init?: RequestInit, timeoutMs = 90000): Promise<T> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
@@ -35,7 +35,10 @@ async function request<T>(path: string, init?: RequestInit, timeoutMs = 30000): 
     });
   } catch (err) {
     if (err instanceof DOMException && err.name === "AbortError") {
-      throw new ApiError("Request timed out. Check that the FastAPI backend is running.", 408);
+      throw new ApiError(
+        "Request timed out. If the backend server is waking up from sleep, please wait a few seconds and try again.",
+        408
+      );
     }
     throw err;
   } finally {
@@ -85,7 +88,7 @@ export const api = {
           prediction_result: predictionResult ?? null,
         }),
       },
-      60000
+      90000
     ),
 
   sendChatMessage: (params: {
@@ -107,6 +110,6 @@ export const api = {
           report_markdown: params.reportMarkdown ?? null,
         }),
       },
-      60000
+      90000
     ),
 };
