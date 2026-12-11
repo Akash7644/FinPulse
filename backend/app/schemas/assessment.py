@@ -42,9 +42,8 @@ class AssessmentInput(BaseModel):
 
     monthly_salary: float = Field(
         default=90000.0,
-        ge=35000.0,
-        le=220000.0,
-        description="Gross monthly salary in INR (35,000 - 220,000)",
+        ge=10000.0,
+        description="Gross monthly salary in INR (minimum 10,000)",
     )
     income_tax: float = Field(default=5000.0, ge=0.0)
     pf_contribution: float = Field(default=5000.0, ge=0.0)

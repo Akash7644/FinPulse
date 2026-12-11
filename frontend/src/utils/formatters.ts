@@ -121,8 +121,8 @@ export function validateStep(step: number, data: AssessmentInput): StepValidatio
   }
 
   if (step === 2 || step === 5) {
-    if (data.monthly_salary < 35000 || data.monthly_salary > 220000) {
-      errors.monthly_salary = "Monthly salary must be between ₹35,000 and ₹2,20,000.";
+    if (data.monthly_salary < 10000) {
+      errors.monthly_salary = "Monthly salary must be at least ₹10,000.";
     }
     if (data.income_tax < 0) errors.income_tax = "Cannot be negative.";
     if (data.pf_contribution < 0) errors.pf_contribution = "Cannot be negative.";

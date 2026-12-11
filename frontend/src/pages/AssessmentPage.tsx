@@ -212,7 +212,7 @@ export function AssessmentPage() {
                 Step 2 — Income & Deductions
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Enter gross monthly salary (₹35,000 – ₹2,20,000) and payroll deductions.
+                Enter gross monthly salary (minimum ₹10,000) and payroll deductions.
               </p>
             </div>
 
@@ -220,8 +220,7 @@ export function AssessmentPage() {
               <NumberField
                 label="Monthly Salary (₹)"
                 value={assessment.monthly_salary}
-                min={35000}
-                max={220000}
+                min={10000}
                 step={1000}
                 error={validation.errors.monthly_salary}
                 onChange={(v) => handleNumberChange("monthly_salary", v)}

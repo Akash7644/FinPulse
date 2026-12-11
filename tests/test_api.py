@@ -128,3 +128,12 @@ Good overall position with room to optimize.
     assert len(body["sections"]) == 6
     assert body["sections"][0]["title"] == "Quick Snapshot"
     assert body["sections"][5]["title"] == "In Short"
+
+
+def test_predict_supports_salaries_above_220k():
+    high_salary = {**VALID_PAYLOAD, "monthly_salary": 500000.0}
+    res = client.post("/api/assessment/predict", json=high_salary)
+    assert res.status_code == 200
+    body = res.json()
+    assert body["metrics"]["net_salary"] == 486500.0
+    assert isinstance(body["prediction_result"]["prediction"], str)
