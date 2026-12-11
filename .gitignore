@@ -3,6 +3,13 @@ __pycache__/
 *.py[cod]
 .venv/
 env/
+.pytest_cache/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
 
 # VS Code
 .vscode/
@@ -16,7 +23,7 @@ genrator/
 # Trained models
 models/
 
-# Optional: ignore common model file types everywhere
+# Model & Secret files
 *.pkl
 *.joblib
 *.h5

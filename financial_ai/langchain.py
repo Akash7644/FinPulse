@@ -31,7 +31,7 @@ if not GEMINI_API_KEY:
 # --------------------------------------------------
 
 llm = ChatGoogleGenerativeAI(
-    model="gemini-3.7-flash",
+    model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
     google_api_key=GEMINI_API_KEY,
 )
 
